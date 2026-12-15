@@ -111,7 +111,7 @@ jobs:
             const run = `${context.serverUrl}/${owner}/${repo}/actions/runs/${context.runId}`;
             const body = `The automated image update, scan, or compatibility checks failed. Review the [workflow logs and diagnostic artifact](${run}) for high/critical findings, unavailable fixes, or build/test failures. No new remediation PR was created for this run.`;
             const issues = await github.paginate(github.rest.issues.listForRepo, {
-              owner, repo, state: 'open', creator: 'app/github-actions', per_page: 100
+              owner, repo, state: 'open', creator: 'github-actions[bot]', per_page: 100
             });
             const issue = issues.find(item => !item.pull_request && item.title === title);
             if (issue) {
