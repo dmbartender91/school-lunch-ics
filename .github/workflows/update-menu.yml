@@ -1,0 +1,52 @@
+name: Update School Lunch Calendar
+
+on:
+  schedule:
+    # Runs daily at 10:30 UTC (5:30 AM EST / 6:30 AM EDT)
+    - cron: '30 10 * * *'
+  workflow_dispatch: # Allows manual runs from the GitHub Actions tab
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: pip install my-school-menus
+
+      - name: Generate lunch.ics
+        env:
+          DISTRICT_ID: '1000' # Replace with your District ID
+          SITE_ID: '2000'     # Replace with your Site ID
+        run: python generate.py
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: './public'
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
