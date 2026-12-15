@@ -35,9 +35,11 @@ jobs:
 
       - name: Generate lunch.ics
         env:
-          DISTRICT_ID: '3290' # Replace with your District ID
-          SITE_ID: '16688'     # Replace with your Site ID
+          DISTRICT_ID: '3290'
+          SITE_ID: '16688'
+          MENU_ID: '133253' # 133250=Bradley, 133253=Hughes, 133246=Myles
         run: python generate.py
+
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
